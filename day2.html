@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Soft Night In</title>
+  <meta name="theme-color" content="#ff9f9f" />
+  <style>
+    :root{
+      --bg1:#1b1c30;
+      --bg2:#ff9f9f;
+      --bg3:#ffceff;
+      --bg4:#ffeaa7;
+      --ink:#fff9fb;
+      --muted:#f5dce5;
+      --glass:rgba(255,255,255,.12);
+      --border:rgba(255,255,255,.24);
+      --shadow:0 28px 70px rgba(0,0,0,.7);
+      --radius:26px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:var(--ink);
+      overflow-x:hidden;
+      background:
+        radial-gradient(1200px 800px at 0% 0%, #ff9ff3 0, transparent 55%),
+        radial-gradient(950px 780px at 100% 0%, #ff7675 0, transparent 55%),
+        radial-gradient(1200px 900px at 50% 100%, #1b1c30 0, #050816 55%);
+      position:relative;
+    }
+
+    .blob{
+      position:fixed;
+      width:520px; height:520px;
+      border-radius:55% 45% 60% 40%;
+      filter:blur(80px);
+      opacity:.5;
+      mix-blend-mode:screen;
+      z-index:-4;
+    }
+    .blob.a{background:#ff9f9f; top:-170px; left:-150px; animation:floatA 22s ease-in-out infinite alternate;}
+    .blob.b{background:#74b9ff; top:-160px; right:-140px; animation:floatB 26s ease-in-out infinite alternate;}
+    .blob.c{background:#ffeaa7; bottom:-200px; left:12%; animation:floatC 30s ease-in-out infinite alternate;}
+    @keyframes floatA{to{transform:translate(40px,70px) scale(1.05);}}
+    @keyframes floatB{to{transform:translate(-40px,60px) scale(1.06);}}
+    @keyframes floatC{to{transform:translate(70px,-40px) scale(1.04);}}
+
+    .stars{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:-3;
+      background-image:
+        radial-gradient(2px 2px at 15% 25%, rgba(255,255,255,.8) 0, transparent 60%),
+        radial-gradient(1.5px 1.5px at 75% 10%, rgba(255,255,255,.6) 0, transparent 60%),
+        radial-gradient(2px 2px at 60% 70%, rgba(255,255,255,.7) 0, transparent 60%),
+        radial-gradient(1.5px 1.5px at 12% 80%, rgba(255,255,255,.5) 0, transparent 60%);
+      animation:twinkle 12s linear infinite alternate;
+    }
+    @keyframes twinkle{to{opacity:.6; transform:scale(1.02);}}
+
+    .bubble-layer{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:-1;
+    }
+    .bubble{
+      position:absolute;
+      width:26px; height:26px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.35);
+      background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%);
+      box-shadow:0 10px 30px rgba(0,0,0,.7);
+      opacity:.25;
+      animation:bubble 14s linear infinite;
+    }
+    @keyframes bubble{
+      from{transform:translateY(110vh) scale(.8);}
+      to{transform:translateY(-25vh) scale(1.15);}
+    }
+
+    main{
+      position:relative;
+      max-width:1040px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+    }
+
+    .top{
+      display:flex; flex-wrap:wrap;
+      gap:22px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+
+    .brand{max-width:640px;}
+    .chip{
+      display:inline-flex; align-items:center; gap:9px;
+      padding:7px 13px;
+      border-radius:999px;
+      background:rgba(0,0,0,.45);
+      border:1px solid rgba(255,255,255,.28);
+      box-shadow:0 16px 40px rgba(0,0,0,.8);
+      font-size:13px;
+      color:var(--muted);
+    }
+    .chipDot{
+      width:9px; height:9px; border-radius:999px;
+      background:radial-gradient(circle,#fff,#ffeaa7 45%,#ff7675 90%);
+      box-shadow:0 0 10px #ffeaa7;
+    }
+
+    h1{
+      margin:14px 0 4px;
+      font-size:clamp(27px,4.2vw,42px);
+      letter-spacing:-.03em;
+      line-height:1.08;
+    }
+    .tw{
+      display:inline-block;
+      border-right:2px solid rgba(255,255,255,.8);
+      padding-right:4px;
+      white-space:nowrap;
+      overflow:hidden;
+    }
+    .sub{
+      margin:10px 0 0;
+      font-size:15.8px;
+      line-height:1.7;
+      color:var(--muted);
+    }
+
+    .cta{
+      min-width:230px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .btn{
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.26);
+      padding:11px 14px;
+      cursor:pointer;
+      font-weight:650;
+      letter-spacing:.02em;
+      font-size:14px;
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      color:var(--ink);
+      background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(0,0,0,.35));
+      backdrop-filter:blur(18px) saturate(170%);
+      -webkit-backdrop-filter:blur(18px) saturate(170%);
+      box-shadow:var(--shadow);
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn span{font-size:18px;}
+    .btn.primary{
+      background:linear-gradient(135deg,#ff9f9f,#ffceff);
+      border-color:rgba(255,255,255,.45);
+      color:#3b1723;
+    }
+    .btn:hover{transform:translateY(-1px) scale(1.02); box-shadow:0 30px 70px rgba(0,0,0,.85);}
+    .btn:active{transform:translateY(1px) scale(.98); box-shadow:0 16px 40px rgba(0,0,0,.8);}
+
+    .grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr);
+      gap:18px;
+      margin-top:22px;
+    }
+    @media(max-width:880px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      background:linear-gradient(135deg,rgba(255,255,255,.25),rgba(12,7,23,.92));
+      box-shadow:var(--shadow);
+      padding:20px 18px 18px;
+      backdrop-filter:blur(20px) saturate(160%);
+      -webkit-backdrop-filter:blur(20px) saturate(160%);
+    }
+    .card h2{
+      margin:0 0 8px;
+      font-size:17px;
+      letter-spacing:-.01em;
+    }
+    .msg{
+      margin:0;
+      font-size:15.4px;
+      line-height:1.8;
+      color:#fff6fa;
+    }
+
+    .steps{
+      margin-top:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .step{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:10px 11px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.2);
+      background:linear-gradient(135deg,rgba(0,0,0,.55),rgba(255,255,255,.12));
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+    .stepIcon{
+      width:30px; height:30px;
+      border-radius:999px;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(255,255,255,.16);
+      box-shadow:0 10px 26px rgba(0,0,0,.75);
+    }
+    .stepIcon span{font-size:17px;}
+    .stepText{
+      flex:1;
+      font-size:14px;
+      line-height:1.6;
+      color:#ffeef7;
+    }
+    .step::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at 0 0,rgba(255,255,255,.18),transparent 55%);
+      opacity:0;
+      transition:opacity .18s ease;
+    }
+    .step.done{
+      border-color:#ffeaa7;
+      box-shadow:0 20px 45px rgba(0,0,0,.9);
+    }
+    .step.done::after{opacity:.9;}
+
+    .note{
+      margin-top:14px;
+      padding:13px 13px;
+      border-radius:20px;
+      background:linear-gradient(135deg,rgba(0,0,0,.6),rgba(255,255,255,.16));
+      border:1px dashed rgba(255,255,255,.35);
+      font-size:14px;
+      line-height:1.75;
+      color:#fff5fb;
+      min-height:90px;
+    }
+
+    .moodWrap{
+      margin-top:10px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .moodRow{
+      display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted);
+    }
+    input[type="range"]{
+      width:100%;
+      -webkit-appearance:none;
+      background:transparent;
+    }
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      width:18px; height:18px;
+      border-radius:999px;
+      background:#ff9f9f;
+      border:2px solid #fff;
+      box-shadow:0 0 0 4px rgba(255,159,159,.4);
+      margin-top:-6px;
+    }
+    input[type="range"]::-webkit-slider-runnable-track{
+      height:6px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#ffeaa7,#ff9f9f,#ffceff);
+      box-shadow:inset 0 0 6px rgba(0,0,0,.6);
+    }
+    input[type="range"]::-moz-range-thumb{
+      width:18px; height:18px;
+      border-radius:999px;
+      background:#ff9f9f;
+      border:2px solid #fff;
+      box-shadow:0 0 0 4px rgba(255,159,159,.4);
+    }
+    input[type="range"]::-moz-range-track{
+      height:6px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#ffeaa7,#ff9f9f,#ffceff);
+      box-shadow:inset 0 0 6px rgba(0,0,0,.6);
+    }
+
+    .cocoaCard{
+      margin-top:10px;
+      padding:12px 12px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.2);
+      background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.6));
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .cocoaCup{
+      width:42px; height:42px;
+      border-radius:14px;
+      background:radial-gradient(circle at 30% 20%,#fff,#ffeaa7 45%,#ff9f9f 90%);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 16px 35px rgba(0,0,0,.85);
+      font-size:22px;
+    }
+    .cocoaText{
+      font-size:14px;
+      line-height:1.7;
+      color:#fff2f7;
+    }
+
+    .quote{
+      margin-top:14px;
+      padding-top:10px;
+      border-top:1px solid rgba(255,255,255,.2);
+      font-size:14.4px;
+      line-height:1.8;
+      color:#fef5ff;
+      min-height:58px;
+    }
+
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      align-items:center; justify-content:center;
+      padding:18px;
+      background:rgba(5,5,15,.85);
+      z-index:50;
+    }
+    .modal.on{display:flex;}
+    .modalCard{
+      width:min(520px,96vw);
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,.32);
+      background:radial-gradient(circle at 0 0,rgba(255,255,255,.25),transparent 55%),
+                 radial-gradient(circle at 100% 0,rgba(255,159,159,.35),transparent 65%),
+                 radial-gradient(circle at 10% 100%,rgba(116,185,255,.35),transparent 70%),
+                 #0a0714;
+      box-shadow:0 30px 90px rgba(0,0,0,.9);
+      padding:18px 16px 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .modalTop{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+    }
+    .modalTop p{margin:4px 0 0; font-size:13.5px; color:var(--muted);}
+    .close{
+      width:38px; height:38px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.3);
+      background:rgba(0,0,0,.7);
+      color:var(--ink);
+      font-size:18px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .modalBody{
+      margin-top:10px;
+      font-size:15px;
+      line-height:1.8;
+      color:#fff5ff;
+    }
+    .modalList{
+      margin:10px 0 6px;
+      padding-left:18px;
+      font-size:14px;
+    }
+    .modalActions{
+      margin-top:12px;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .modalActions .btn{flex:1; min-width:160px; font-size:13px;}
+
+    .petal{
+      position:fixed;
+      width:10px; height:10px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#ff9f9f,#ffceff);
+      box-shadow:0 10px 22px rgba(0,0,0,.9);
+      z-index:60;
+      pointer-events:none;
+      animation:petal var(--t) linear forwards;
+      opacity:.95;
+    }
+    @keyframes petal{
+      to{
+        transform:translate(var(--dx),105vh) rotate(720deg);
+        opacity:0;
+      }
+    }
+
+    @media(max-width:720px){
+      main{padding-top:24px;}
+      .top{gap:16px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="blob c"></div>
+  <div class="stars"></div>
+  <div class="bubble-layer" id="bubbleLayer" aria-hidden="true"></div>
+
+  <main>
+    <section class="top">
+      <div class="brand">
+        <div class="chip">
+          <span class="chipDot"></span>
+          <span id="chipText">Tonight is your soft, cozy, no‑pressure night.</span>
+        </div>
+
+        <h1><span class="tw" id="tw"></span></h1>
+
+        <p class="sub">
+          Hey <span id="herNameInline">love</span>, you’ve already done enough just by getting through today.
+          I know the cramps, the mood, and the distance make it harder.
+          So tonight, I just want one thing: for you to feel held, even from far away.
+        </p>
+      </div>
+
+      <div class="cta">
+        <button class="btn primary" id="openPlan" type="button">
+          <span>🛏️</span>Open your cozy‑night plan
+        </button>
+        <button class="btn" id="petalBtn" type="button">
+          <span>🌸</span>Shower me in petals
+        </button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Your little care ritual</h2>
+        <p class="msg">
+          You don’t have to “be strong” for me tonight.
+          Even if you only manage one tiny act of care, I’ll still be proud of you.
+          Every small thing you do for your body is also something you’re doing for <strong>our</strong> future together.
+        </p>
+
+        <div class="steps" id="steps">
+          <div class="step" data-msg="While the warmth sits on your tummy, imagine my hand there instead, guarding you from every little wave of pain.">
+            <div class="stepIcon"><span>🔥</span></div>
+            <div class="stepText">
+              Put on your heating pad / hot water bottle and let your tummy relax.
+            </div>
+          </div>
+
+          <div class="step" data-msg="Sip slowly and pretend I’m on call with you, talking nonsense just to keep your mind away from the cramps.">
+            <div class="stepIcon"><span>🍵</span></div>
+            <div class="stepText">
+              Make yourself a warm drink—tea, hot water, or hot chocolate. Hold the mug like a tiny hug.
+            </div>
+          </div>
+
+          <div class="step" data-msg="Hit play and imagine we’re watching this together, your legs over mine, your head on my shoulder.">
+            <div class="stepIcon"><span>📺</span></div>
+            <div class="stepText">
+              Put on your comfort show or playlist. No productivity allowed, only soft background happiness.
+            </div>
+          </div>
+
+          <div class="step" data-msg="Every bite you take is me saying: ‘You deserve sweetness, especially on days that don’t feel sweet at all.’">
+            <div class="stepIcon"><span>🍫</span></div>
+            <div class="stepText">
+              Eat a little something you’re craving—yes, even chocolate. Tonight, cravings are allowed.
+            </div>
+          </div>
+
+          <div class="step" data-msg="When you close your eyes, picture me tucking the blanket around you and whispering, ‘I’m here, even if you can’t see me.’">
+            <div class="stepIcon"><span>💤</span></div>
+            <div class="stepText">
+              Sleep early if you can. Let your body do the healing while you rest in peace.
+            </div>
+          </div>
+        </div>
+
+        <div class="note" id="noteBox">
+          Tap on any step when you do it—I'll tell you exactly what I’d say if I was there.
+        </div>
+      </article>
+
+      <aside class="card">
+        <h2>How are you feeling, honestly?</h2>
+        <div class="moodWrap">
+          <div class="moodRow">
+            <span>Completely drained</span>
+            <span id="moodLabel">Somewhere in the middle</span>
+          </div>
+          <input id="moodRange" type="range" min="0" max="100" value="50" />
+        </div>
+
+        <div class="cocoaCard">
+          <div class="cocoaCup">☕</div>
+          <div class="cocoaText" id="cocoaText">
+            If I was there, I’d make you a warm drink,
+            tuck you under a blanket, and sit beside you in comfortable silence.
+          </div>
+        </div>
+
+        <div class="quote" id="quoteBox">
+          Long distance means I can’t warm your hands,  
+          so I’ll do everything I can to warm your heart instead.
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Cozy night plan">
+    <div class="modalCard">
+      <div class="modalTop">
+        <div>
+          <h2 style="margin:0;">Tonight’s cozy mission</h2>
+          <p>
+            You, me (from far away), and a plan to make your period night softer.
+          </p>
+        </div>
+        <button class="close" id="closeModal" type="button">×</button>
+      </div>
+
+      <div class="modalBody">
+        <p>
+          If I could teleport, this is what I’d show up with at your door:
+        </p>
+        <ul class="modalList">
+          <li>A heating pad for your tummy and lower back.</li>
+          <li>A mug of something warm you love.</li>
+          <li>Your favorite comfort snack (yes, including chocolate).</li>
+          <li>Soft music or a comfort series we’d binge together.</li>
+          <li>A long, quiet hug where you don’t have to say anything at all.</li>
+        </ul>
+        <p>
+          Since I can’t be there, let this page be my proof:  
+          I don’t just love the happy, energetic version of you.  
+          I love the tired, crampy, overthinking, quiet you too.  
+          <strong>Every version of you is my favorite, and I’m celebrating all of them tonight.</strong>
+        </p>
+      </div>
+
+      <div class="modalActions">
+        <button class="btn primary" id="doOne" type="button">
+          <span>✅</span>I’ll do at least one thing
+        </button>
+        <button class="btn" id="petalsModal" type="button">
+          <span>🌙</span>Send a sleepy blessing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HER_NAME = "My Love";
+    const YOUR_NAME = "Me";
+
+    const titleText = `A soft night in, just for you`;
+    const tw = document.getElementById("tw");
+    let ti = 0;
+    (function type(){
+      tw.textContent = titleText.slice(0, ++ti);
+      if(ti <= titleText.length) requestAnimationFrame(type);
+    })();
+    document.getElementById("herNameInline").textContent = HER_NAME;
+
+    const bubbleLayer = document.getElementById("bubbleLayer");
+    for(let i=0;i<20;i++){
+      const b = document.createElement("div");
+      b.className = "bubble";
+      b.style.left = Math.random()*100 + "vw";
+      b.style.animationDuration = (14 + Math.random()*10) + "s";
+      b.style.animationDelay = (Math.random()*10) + "s";
+      b.style.transform = `scale(${(0.7+Math.random()*0.7).toFixed(2)})`;
+      bubbleLayer.appendChild(b);
+    }
+
+    function popPetals(n){
+      const colors = [
+        ["#ff9f9f","#ffceff"],
+        ["#ffeaa7","#ff9f9f"]
+      ];
+      for(let i=0;i<n;i++){
+        const p = document.createElement("div");
+        p.className = "petal";
+        const pair = colors[Math.floor(Math.random()*colors.length)];
+        p.style.background = `linear-gradient(135deg,${pair[0]},${pair[1]})`;
+        p.style.left = (Math.random()*100) + "vw";
+        p.style.top = (-10 - Math.random()*40) + "px";
+        p.style.setProperty("--dx", ((Math.random()*2-1)*22)+"vw");
+        p.style.setProperty("--t",(2+Math.random()*2.3)+"s");
+        p.style.width = (8+Math.random()*12)+"px";
+        p.style.height = (8+Math.random()*14)+"px";
+        p.style.borderRadius = (4+Math.random()*8)+"px";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),4300);
+      }
+    }
+    document.getElementById("petalBtn").addEventListener("click",()=>popPetals(55));
+
+    const chipText = document.getElementById("chipText");
+    const chipLines = [
+      "Tonight is your soft, cozy, no‑pressure night.",
+      "You don’t owe the world anything this evening—just yourself a little kindness.",
+      "If I could, I’d be sitting on the floor by your bed, making you laugh.",
+      "You resting tonight is also you loving us and our future."
+    ];
+    let ci=0;
+    setInterval(()=>{
+      ci=(ci+1)%chipLines.length;
+      chipText.textContent = chipLines[ci];
+    },4200);
+
+    const steps = document.querySelectorAll(".step");
+    const noteBox = document.getElementById("noteBox");
+    steps.forEach(step=>{
+      step.addEventListener("click",()=>{
+        step.classList.toggle("done");
+        noteBox.textContent =
+          step.dataset.msg + "  — and I’m sending you that from far away.  Always, " + YOUR_NAME + ".";
+        popPetals(18);
+      });
+    });
+
+    const moodRange = document.getElementById("moodRange");
+    const moodLabel = document.getElementById("moodLabel");
+    const cocoaText = document.getElementById("cocoaText");
+    moodRange.addEventListener("input",()=>{
+      const v = Number(moodRange.value);
+      if(v < 25){
+        moodLabel.textContent = "Running on 1% battery";
+        cocoaText.textContent =
+          "If I could, I’d turn off your phone, close your curtains, put a drink in your hand and say: ‘That’s it for today, baby. You’ve done enough. Let me love you while you rest.’";
+      }else if(v < 55){
+        moodLabel.textContent = "Tired but surviving";
+        cocoaText.textContent =
+          "I’d sit on the edge of your bed while you talk—or say nothing—and just be your background comfort, refilling your mug every time it gets low.";
+      }else if(v < 80){
+        moodLabel.textContent = "Soft but okay";
+        cocoaText.textContent =
+          "Even on the okay days, I’d still spoil you. Not because you need it, but because looking after you is my favorite love language.";
+      }else{
+        moodLabel.textContent = "Surprisingly okay tonight";
+        cocoaText.textContent =
+          "Then I’d just wrap my arms around you and say: ‘I’m so proud of you for making it through this again. Let’s enjoy this calm together.’";
+      }
+    });
+
+    const quoteBox = document.getElementById("quoteBox");
+    const quotes = [
+      "Long distance means I can’t warm your hands, so I’ll do everything I can to warm your heart instead.",
+      "Every month your body fights a quiet battle. Every month, from far away, I fall more in love with your strength and softness.",
+      "One day, period nights will just mean me in your kitchen, making you Maggi and stealing kisses between stirring the pan.",
+      "Even when I can’t touch you, I’m still choosing you, loving you, and silently cheering for you from my side of the world.",
+      "You are not dramatic. You are not ‘too much.’ You’re a human going through something hard, and I am honored to stand beside you.",
+      "When you curl up with your heating pad, imagine that space next to you already reserved for me. That’s our spot. Forever.",
+      "Sometimes I close my eyes and picture you falling asleep, and it makes the whole distance feel worth it, just to love you like this.",
+      "I don’t just miss your body; I miss your laugh, your overthinking, your rants, your silence—every version of you deserves comfort.",
+      "We may be in different rooms, even different cities, but we’re still under the same promise: I’m not going anywhere.",
+      "One day we’ll look back at these messages and say, ‘We really survived all of that, together.’ And I’ll love you even more for it."
+    ];
+    let qi=0;
+    setInterval(()=>{
+      qi=(qi+1)%quotes.length;
+      quoteBox.textContent = quotes[qi];
+    },8000);
+
+    const modal = document.getElementById("modal");
+    const openPlan = document.getElementById("openPlan");
+    const closeModalBtn = document.getElementById("closeModal");
+    const doOne = document.getElementById("doOne");
+    const petalsModal = document.getElementById("petalsModal");
+
+    function openModal(){ modal.classList.add("on"); popPetals(30); }
+    function closeModal(){ modal.classList.remove("on"); }
+
+    openPlan.addEventListener("click",openModal);
+    closeModalBtn.addEventListener("click",closeModal);
+    modal.addEventListener("click",e=>{ if(e.target===modal) closeModal(); });
+
+    doOne.addEventListener("click",()=>{
+      noteBox.textContent =
+        "Thank you for choosing even one small thing for yourself. That’s all I ever want: you, gentle with you. I’m proud of you.";
+      popPetals(30);
+      closeModal();
+    });
+    petalsModal.addEventListener("click",()=>popPetals(55));
+  </script>
+</body>
+</html>
